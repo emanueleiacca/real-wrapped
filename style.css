@@ -132,3 +132,6 @@ footer { color: var(--muted); font-size: 14px; padding: 10px 20px 40px; }
 .langs button { background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; font-weight: 700; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
 .langs button:hover { color: #fff; }
 .langs button[aria-pressed="true"] { background: var(--green); color: #000; }
+.warning { border: 1px solid var(--warn); }
+.warning h2 { color: var(--warn); }
+.news { margin: 10px 0 0; font-size: 15px; }
