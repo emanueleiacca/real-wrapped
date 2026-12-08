@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Real Wrapped: your actual most-played songs</title>
+  <meta name="description" content="Find out the songs you REALLY listened to the most. Free, no login, nothing uploaded. English · Italiano · Français" />
+  <meta property="og:title" content="Your REAL Spotify Wrapped" />
+  <meta property="og:description" content="Wrapped doesn't tell you everything. See your real top songs by minutes listened. Free, no login." />
+  <meta property="og:image" content="https://emanueleiacca.github.io/real-wrapped/og-image.png" />
+  <meta property="og:url" content="https://emanueleiacca.github.io/real-wrapped/" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎧</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+  <script src="i18n.js"></script>
+</head>
+<body>
+  <header class="hero">
+    <div class="topbar">
+      <p class="kicker" data-i18n="kicker">free · no login · nothing uploaded</p>
+      <div class="langs" role="group" aria-label="Language">
+        <button type="button" data-lang="it">🇮🇹 IT</button>
+        <button type="button" data-lang="fr">🇫🇷 FR</button>
+        <button type="button" data-lang="en">🇬🇧 EN</button>
+      </div>
+    </div>
+    <h1 data-i18n="h1">Your <span class="hl">real</span> Wrapped</h1>
+    <p class="lead" data-i18n="lead"></p>
+    <div class="cta">
+      <a class="btn" href="#export" data-i18n="cta_start">Start here ↓</a>
+      <a class="btn ghost" href="https://github.com/emanueleiacca/real-wrapped" target="_blank" rel="noopener" data-i18n="star">⭐ Star on GitHub</a>
+    </div>
+    <ol class="howto">
+      <li><b>1</b><span data-i18n="how1"></span></li>
+      <li><b>2</b><span data-i18n="how2"></span></li>
+      <li><b>3</b><span data-i18n="how3"></span></li>
+    </ol>
+  </header>
+
+  <main>
+    <!-- STEP 1 ------------------------------------------------------------- -->
+    <section id="export" class="card">
+      <h2><span class="step">1</span> <span data-i18n="s1_title"></span></h2>
+      <p data-i18n="s1_intro"></p>
+      <ol class="guide">
+        <li>
+          <h3 data-i18n="g1_t"></h3>
+          <p><a class="btn small" href="https://www.spotify.com/account/privacy/" target="_blank" rel="noopener" data-i18n="g1_btn"></a></p>
+          <p class="hint" data-i18n="g1_hint"></p>
+        </li>
+        <li><h3 data-i18n="g2_t"></h3><p data-i18n="g2_p"></p><p class="hint" data-i18n="g2_hint"></p></li>
+        <li><h3 data-i18n="g3_t"></h3><p data-i18n="g3_p"></p></li>
+        <li><h3 data-i18n="g4_t"></h3><p data-i18n="g4_p"></p></li>
+        <li><h3 data-i18n="g5_t"></h3><p data-i18n="g5_p"></p></li>
+        <li><h3 data-i18n="g6_t"></h3><p data-i18n="g6_p"></p></li>
+      </ol>
+      <p class="tip" data-i18n="tip"></p>
+    </section>
+
+    <!-- STEP 2 ------------------------------------------------------------- -->
+    <section id="real" class="card">
+      <h2><span class="step">2</span> <span data-i18n="s2_title"></span></h2>
+      <p class="privacy" data-i18n="privacy"></p>
+
+      <label id="drop" class="drop" tabindex="0">
+        <input id="fileInput" type="file" accept=".zip,.json" multiple hidden />
+        <span class="big">📁</span>
+        <strong data-i18n="drop_main"></strong>
+        <span data-i18n="drop_sub"></span>
+      </label>
+      <p class="tiny"><button id="loadSample" class="linkbtn" type="button" data-i18n="sample_btn"></button></p>
+      <p id="loadStatus" class="status" aria-live="polite"></p>
+
+      <div id="realPanel" hidden>
+        <div class="basic">
+          <label><span data-i18n="lbl_period"></span> <select id="fPeriod"></select></label>
+          <label><span data-i18n="lbl_show"></span>
+            <select id="fKind">
+              <option value="music" selected data-i18n="opt_music"></option>
+              <option value="podcast" data-i18n="opt_podcast"></option>
+              <option value="audiobook" data-i18n="opt_book"></option>
+              <option value="all" data-i18n="opt_all"></option>
+            </select>
+          </label>
+          <label><span data-i18n="lbl_rank"></span>
+            <select id="fMetric"><option value="minutes" data-i18n="opt_minutes"></option><option value="plays" data-i18n="opt_plays"></option></select>
+          </label>
+        </div>
+        <div id="customRange" class="row" hidden>
+          <label><span data-i18n="lbl_from"></span> <input type="date" id="fFrom" /></label>
+          <label><span data-i18n="lbl_to"></span> <input type="date" id="fTo" /></label>
+        </div>
+
+        <details class="advanced">
+          <summary data-i18n="more_filters"></summary>
+          <div class="fgroups">
+            <fieldset>
+              <legend data-i18n="lg_when"></legend>
+              <label><span data-i18n="lbl_tod"></span>
+                <select id="fHours">
+                  <option value="" data-i18n="tod_any"></option>
+                  <option value="6-12" data-i18n="tod_m"></option>
+                  <option value="12-18" data-i18n="tod_a"></option>
+                  <option value="18-24" data-i18n="tod_e"></option>
+                  <option value="0-6" data-i18n="tod_n"></option>
+                </select>
+              </label>
+              <label><span data-i18n="lbl_days"></span>
+                <select id="fDays"><option value="" data-i18n="days_all"></option><option value="weekdays" data-i18n="days_wd"></option><option value="weekend" data-i18n="days_we"></option></select>
+              </label>
+            </fieldset>
+            <fieldset>
+              <legend data-i18n="lg_what"></legend>
+              <label><span data-i18n="lbl_search"></span> <input type="search" id="fSearch" data-i18n-ph="ph_search" /></label>
+              <label><span data-i18n="lbl_min"></span>
+                <select id="fMin">
+                  <option value="0" data-i18n="min0"></option>
+                  <option value="30" selected data-i18n="min30"></option>
+                  <option value="60" data-i18n="min60"></option>
+                  <option value="120" data-i18n="min120"></option>
+                </select>
+              </label>
+              <label><span data-i18n="lbl_top"></span> <select id="fTop"><option>10</option><option selected>20</option><option>50</option><option>100</option></select></label>
+            </fieldset>
+            <fieldset id="extFilters">
+              <legend data-i18n="lg_how"></legend>
+              <label><span data-i18n="lbl_device"></span> <select id="fPlatform"></select></label>
+              <label><span data-i18n="lbl_country"></span> <select id="fCountry"></select></label>
+              <label><span data-i18n="lbl_started"></span>
+                <select id="fStarted">
+                  <option value="any" data-i18n="st_any"></option>
+                  <option value="chosen" data-i18n="st_chosen"></option>
+                  <option value="auto" data-i18n="st_auto"></option>
+                  <option value="skip" data-i18n="st_skip"></option>
+                </select>
+              </label>
+              <label><span data-i18n="lbl_shuffle"></span>
+                <select id="fShuffle"><option value="any" data-i18n="any"></option><option value="on" data-i18n="on"></option><option value="off" data-i18n="off"></option></select>
+              </label>
+              <label><span data-i18n="lbl_skipped"></span>
+                <select id="fSkipped"><option value="any" data-i18n="inc"></option><option value="exclude" data-i18n="leave"></option><option value="only" data-i18n="only_sk"></option></select>
+              </label>
+              <label><span data-i18n="lbl_offline"></span>
+                <select id="fOffline"><option value="any" data-i18n="any"></option><option value="on" data-i18n="only_off"></option><option value="off" data-i18n="only_on"></option></select>
+              </label>
+              <label><span data-i18n="lbl_private"></span>
+                <select id="fIncognito"><option value="any" data-i18n="inc"></option><option value="exclude" data-i18n="leave"></option><option value="only" data-i18n="only_priv"></option></select>
+              </label>
+            </fieldset>
+          </div>
+          <button id="resetBtn" class="linkbtn" type="button" data-i18n="reset"></button>
+        </details>
+
+        <div class="stats" id="stats"></div>
+        <div id="facts" class="facts"></div>
+
+        <div class="cols3">
+          <div><h3 data-i18n="h_songs"></h3><ol id="topTracks" class="rank"></ol></div>
+          <div><h3 data-i18n="h_artists"></h3><ol id="topArtists" class="rank"></ol></div>
+          <div id="albumsCol"><h3 data-i18n="h_albums"></h3><ol id="topAlbums" class="rank"></ol></div>
+        </div>
+
+        <h3 class="mt" data-i18n="h_when"></h3>
+        <div class="charts">
+          <div><h4 data-i18n="ch_hour"></h4><div id="chHour" class="bars"></div></div>
+          <div><h4 data-i18n="ch_week"></h4><div id="chWeek" class="bars"></div></div>
+          <div class="wide"><h4 data-i18n="ch_month"></h4><div id="chMonth" class="bars"></div></div>
+        </div>
+
+        <div class="actions">
+          <button id="storyBtn" class="btn" data-i18n="btn_story"></button>
+          <button id="csvBtn" class="btn ghost" data-i18n="btn_csv"></button>
+        </div>
+        <canvas id="storyCanvas" width="1080" height="1920" hidden></canvas>
+      </div>
+    </section>
+
+    <!-- SHARE / SPONSOR ---------------------------------------------------- -->
+    <section id="share" class="card share">
+      <h2 data-i18n="share_title"></h2>
+      <p data-i18n="share_p"></p>
+      <div class="cta">
+        <a class="btn" href="https://github.com/emanueleiacca/real-wrapped" target="_blank" rel="noopener" data-i18n="star"></a>
+        <a class="btn ghost" id="shWa" target="_blank" rel="noopener">WhatsApp</a>
+        <a class="btn ghost" id="shLi" target="_blank" rel="noopener">LinkedIn</a>
+        <button class="btn ghost" id="shCopy" type="button" data-i18n="copy_link"></button>
+      </div>
+      <p class="hint" data-i18n="share_hint"></p>
+    </section>
+
+    <!-- CURIOUS ------------------------------------------------------------ -->
+    <section id="nerds" class="card">
+      <details>
+        <summary data-i18n="nerds_sum"></summary>
+        <ul class="list">
+          <li data-i18n="nerds_1"></li>
+          <li data-i18n="nerds_2"></li>
+          <li data-i18n="nerds_3"></li>
+          <li data-i18n="nerds_4"></li>
+        </ul>
+      </details>
+    </section>
+  </main>
+
+  <footer><p data-i18n="footer"></p></footer>
+
+  <script>I18N.apply();</script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="core.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
